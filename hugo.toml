@@ -1,0 +1,24 @@
+baseURL = "https://example.github.io/"
+languageCode = "fa"
+defaultContentLanguage = "fa"
+title = "کتابخانه فنی"
+enableRobotsTXT = true
+
+[params]
+  description = "کتابخانه مقاله‌های فنی و آموزشی"
+  author = ""
+  defaultTheme = "light"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+  [markup.highlight]
+    style = "github"
+    lineNos = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[outputs]
+  home = ["HTML", "JSON"]

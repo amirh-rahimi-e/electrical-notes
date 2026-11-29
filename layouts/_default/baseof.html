@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <title>{{ if .Title }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
+
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const preferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || preferred;
+    })();
+  </script>
+
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  <link rel="alternate" type="application/json" href="{{ "index.json" | relURL }}">
+</head>
+<body>
+  <header class="site-header">
+    <nav aria-label="ناوبری">
+      <a href="{{ .Site.Home.RelPermalink }}">خانه</a>
+      <a href="{{ "articles/" | relURL }}">مقاله‌ها</a>
+    </nav>
+    <div class="header-tools">
+      <label class="search-wrap"><span class="sr-only">جست‌وجو</span><input id="search" type="search" placeholder="جست‌وجوی مقاله…" autocomplete="off"></label>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="تغییر حالت روشن و تاریک" title="تغییر تم">◐</button>
+    </div>
+  </header>
+  <main class="container">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <script src="{{ "js/site.js" | relURL }}" defer></script>
+</body>
+</html>

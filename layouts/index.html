@@ -1,0 +1,44 @@
+{{ define "main" }}
+<section class="hero">
+  <h1>یادداشت‌ها و تجربه‌های من</h1>
+  <p class="lead">
+    یادداشت‌ها، تجربه‌ها و یافته‌های من از دنیای مهندسی برق.
+  </p>
+  <a class="button" href="{{ "articles/" | relURL }}">مطالعه نوشته‌ها</a>
+</section>
+
+<section class="section about">
+  <div class="section-head">
+    <h2>درباره من</h2>
+  </div>
+  <p>
+    من امیرحسین هستم. اینجا یادداشت‌ها و تجربه‌هایم در مسیر یادگیری و کار در حوزه برق را می‌نویسم تا هم مرورشان کنم و هم با شما به اشتراک بگذارم.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>آخرین نوشته‌ها</h2>
+    <a href="{{ "articles/" | relURL }}">همه نوشته‌ها ←</a>
+  </div>
+
+  <div class="article-grid">
+    {{ range (where .Site.RegularPages "Section" "articles").ByDate.Reverse }}
+      {{ if not .Draft }}
+      <article class="card">
+        <div class="meta">
+          {{ with .Params.categories }}{{ delimit . " · " }}{{ end }}
+          {{ with .Date }}· {{ .Format "2006-01-02" }}{{ end }}
+        </div>
+
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+
+        <p>{{ .Description | default .Summary | plainify | truncate 180 }}</p>
+
+        <a class="read-link" href="{{ .RelPermalink }}">ادامه مطلب ←</a>
+      </article>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}

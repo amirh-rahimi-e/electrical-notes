@@ -1,0 +1,7 @@
+{{- $items := slice -}}
+{{- range where .Site.RegularPages "Section" "articles" -}}
+{{- if not .Draft -}}
+{{- $items = $items | append (dict "title" .Title "url" .RelPermalink "description" (.Description | default .Summary | plainify) "tags" .Params.tags) -}}
+{{- end -}}
+{{- end -}}
+{{- $items | jsonify -}}
