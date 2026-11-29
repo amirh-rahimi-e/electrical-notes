@@ -1,11 +1,11 @@
 baseURL = "https://amirh-rahimi-e.github.io/electrical-notes/"
 languageCode = "fa"
 defaultContentLanguage = "fa"
-title = "کتابخانه فنی"
+title = "یادداشت‌های من"
 enableRobotsTXT = true
 
 [params]
-  description = "کتابخانه مقاله‌های فنی و آموزشی"
+  description = "یادداشت‌ها و تجربه‌های من در حوزه برق"
   author = "امیرحسین رحیمی"
   defaultTheme = "light"
 

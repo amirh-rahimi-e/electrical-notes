@@ -1,5 +1,5 @@
 {{ define "main" }}
-<header class="page-head"><p class="eyebrow">کتابخانه</p><h1>مقاله‌ها</h1><p class="lead">راهنماها و نوشته‌های فنی.</p></header>
+<header class="page-head"><p class="eyebrow">یادداشت‌ها</p><h1>نوشته‌ها</h1><p class="lead">یادداشت‌ها و تجربه‌های من.</p></header>
 <div class="article-grid">
 {{ range .Pages.ByDate.Reverse }}
 {{ if not .Draft }}
@@ -7,7 +7,7 @@
   <div class="meta">{{ with .Params.categories }}{{ delimit . " · " }}{{ end }} · {{ .Date.Format "2006-01-02" }}</div>
   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
   <p>{{ .Description | default .Summary | plainify | truncate 180 }}</p>
-  <a class="read-link" href="{{ .RelPermalink }}">خواندن مقاله ←</a>
+  <a class="read-link" href="{{ .RelPermalink }}">ادامه مطلب ←</a>
 </article>
 {{ end }}
 {{ end }}

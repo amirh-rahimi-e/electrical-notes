@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="article">
   <header class="article-header">
-    <a class="back-link" href="{{ "articles/" | relURL }}">← فهرست مقاله‌ها</a>
+    <a class="back-link" href="{{ "articles/" | relURL }}">← فهرست نوشته‌ها</a>
     <p class="eyebrow">{{ with .Params.categories }}{{ delimit . " · " }}{{ end }}</p>
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
@@ -11,6 +11,6 @@
   <aside class="toc"><details open><summary>فهرست مطالب</summary>{{ .TableOfContents }}</details></aside>
   {{ end }}
   <div class="prose">{{ .Content }}</div>
-  <footer class="article-end"><a href="{{ "articles/" | relURL }}">بازگشت به مقاله‌ها ↑</a></footer>
+  <footer class="article-end"><a href="{{ "articles/" | relURL }}">بازگشت به نوشته‌ها ↑</a></footer>
 </article>
 {{ end }}
