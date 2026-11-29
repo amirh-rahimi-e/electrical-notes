@@ -1,7 +1,13 @@
+---
+title: "نصب Siemens LOGO! Soft Comfort روی Linux (Ubuntu)"
+date: 2025-11-20
+description: "راهنمای نصب و اجرای نرم‌افزار Siemens LOGO! Soft Comfort روی اوبونتو با استفاده از Wine"
+categories: ["راهنما"]
+tags: ["linux", "siemens", "automation", "wine"]
+slug: "how-to-install-siemens-logo-soft-in-ubuntu"
+draft: false
+---
 
-# نصب Siemens LOGO! Soft Comfort روی Linux (Ubuntu)
-
-برای اجرای نرم‌افزار Siemens LOGO! Soft Comfort روی Linux، می‌تونیم از Wine استفاده کنیم. Wine امکان اجرای بسیاری از برنامه‌های Windows رو بدون نصب خود Windows فراهم می‌کنه.
 
 ### 1\. نصب Wine
 
