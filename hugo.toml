@@ -1,4 +1,4 @@
-baseURL = "https://example.github.io/"
+baseURL = "https://amirh-rahimi-e.github.io/electrical-notes/"
 languageCode = "fa"
 defaultContentLanguage = "fa"
 title = "کتابخانه فنی"
@@ -6,7 +6,7 @@ enableRobotsTXT = true
 
 [params]
   description = "کتابخانه مقاله‌های فنی و آموزشی"
-  author = ""
+  author = "امیرحسین رحیمی"
   defaultTheme = "light"
 
 [markup]
