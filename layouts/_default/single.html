@@ -5,7 +5,24 @@
     <p class="eyebrow">{{ with .Params.categories }}{{ delimit . " · " }}{{ end }}</p>
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
-    <div class="meta">{{ .Date.Format "2006-01-02" }}{{ with .Params.tags }} · {{ delimit . " / " }}{{ end }}</div>
+    <div class="meta meta-list">
+      <div class="meta-row">
+        <span class="meta-label">تاریخ انتشار</span>
+        <span class="meta-value">{{ .Date.Format "2006-01-02" }}</span>
+      </div>
+      {{ if isset .Params "lastmod" }}
+      <div class="meta-row">
+        <span class="meta-label">آخرین ویرایش</span>
+        <span class="meta-value">{{ .Lastmod.Format "2006-01-02" }}</span>
+      </div>
+      {{ end }}
+      {{ with .Params.tags }}
+      <div class="meta-row">
+        <span class="meta-label">برچسب‌ها</span>
+        <span class="meta-value">{{ delimit . " / " }}</span>
+      </div>
+      {{ end }}
+    </div>
   </header>
   {{ if .TableOfContents }}
   <aside class="toc"><details open><summary>فهرست مطالب</summary>{{ .TableOfContents }}</details></aside>

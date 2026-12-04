@@ -410,3 +410,36 @@ h1, h2, h3 {
     align-items: flex-start;
   }
 }
+
+/* Article meta: separate rows, RTL-friendly */
+.meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.85rem;
+  text-align: right;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+  justify-content: flex-start;
+}
+
+.meta-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  min-width: 6.5rem;
+}
+
+.meta-label::after {
+  content: ":";
+}
+
+.meta-value {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
